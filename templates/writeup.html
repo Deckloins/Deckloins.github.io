@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block content %}
+<article class="writeup">
+  <header class="page-header">
+    <h1>{{ page.title }}</h1>
+    {%- if page.description %}
+    <p class="lede">{{ page.description }}</p>
+    {%- endif %}
+    <dl class="facts">
+      {%- if page.extra.event %}
+      <div><dt>Event</dt><dd>{{ page.extra.event }}</dd></div>
+      {%- endif %}
+      <div><dt>Solved</dt><dd><time datetime="{{ page.date | date(format='%Y-%m-%d') }}">{{ page.date | date(format="%Y-%m-%d") }}</time></dd></div>
+      {%- if page.taxonomies and page.taxonomies.tags %}
+      <div><dt>Tags</dt><dd>{{<tag_links tags={page.taxonomies.tags} />}}</dd></div>
+      {%- endif %}
+      <div><dt>Reading</dt><dd>{{ page.reading_time }} min</dd></div>
+    </dl>
+  </header>
+
+  {%- if page.extra.toc and page.toc | length > 0 %}
+  {#- A body that opens with its own H1 would nest everything under one entry; list its sections instead. #}
+  {%- set headings = page.toc[0].children if page.toc | length == 1 and page.toc[0].level == 1 and page.toc[0].children | length > 0 else page.toc %}
+  <nav class="toc" aria-labelledby="toc-title">
+    <details open>
+      <summary id="toc-title">Contents</summary>
+      <ul>
+        {%- for h in headings %}
+        <li><a href="{{ h.permalink | safe }}">{{ h.title }}</a>
+          {%- if h.children %}
+          <ul>
+            {%- for c in h.children %}
+            <li><a href="{{ c.permalink | safe }}">{{ c.title }}</a></li>
+            {%- endfor %}
+          </ul>
+          {%- endif %}
+        </li>
+        {%- endfor %}
+      </ul>
+    </details>
+  </nav>
+  {%- endif %}
+
+  <div class="prose">
+    {{ page.content | safe }}
+  </div>
+</article>
+
+{%- if page.lower or page.higher %}
+<nav class="pager" aria-label="More writeups">
+  {#- With sort_by = "date", `higher` is the older neighbour and `lower` the newer one. #}
+  {%- if page.higher %}
+  <a class="pager-older" rel="prev" href="{{ page.higher.permalink | safe }}"><span>Older</span>{{ page.higher.title }}</a>
+  {%- endif %}
+  {%- if page.lower %}
+  <a class="pager-newer" rel="next" href="{{ page.lower.permalink | safe }}"><span>Newer</span>{{ page.lower.title }}</a>
+  {%- endif %}
+</nav>
+{%- endif %}
+{% endblock content %}

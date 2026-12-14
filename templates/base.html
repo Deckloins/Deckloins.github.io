@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="{{ lang | default(value=config.default_language) }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {%- if page and page.title %}
+    {%- set page_title = page.title ~ " | " ~ config.title %}
+    {%- set page_description = page.description | default(value=config.description) %}
+  {%- elif section and section.title and section.path != "/" %}
+    {%- set page_title = section.title ~ " | " ~ config.title %}
+    {%- set page_description = section.description | default(value=config.description) %}
+  {%- elif term %}
+    {%- set page_title = "Tagged " ~ term.name ~ " | " ~ config.title %}
+    {%- set page_description = "Writeups tagged " ~ term.name ~ "." %}
+  {%- elif taxonomy %}
+    {%- set page_title = "Tags | " ~ config.title %}
+    {%- set page_description = "Every tag used on this site." %}
+  {%- else %}
+    {%- set page_title = config.title %}
+    {%- set page_description = config.extra.tagline %}
+  {%- endif %}
+  <title>{% block title %}{{ page_title }}{% endblock title %}</title>
+  <meta name="description" content="{{ page_description }}">
+  <meta name="color-scheme" content="dark light">
+  {%- if current_url %}
+  <link rel="canonical" href="{{ current_url | safe }}">
+  <meta property="og:url" content="{{ current_url | safe }}">
+  {%- endif %}
+  <meta property="og:site_name" content="{{ config.title }}">
+  <meta property="og:title" content="{% if page and page.title %}{{ page.title }}{% else %}{{ page_title }}{% endif %}">
+  <meta property="og:description" content="{{ page_description }}">
+  <meta property="og:type" content="{% if page %}article{% else %}website{% endif %}">
+  <link rel="icon" href="{{ get_url(path='favicon.svg') | safe }}" type="image/svg+xml">
+  <link rel="alternate" type="application/atom+xml" title="{{ config.title }} writeups" href="{{ get_url(path='atom.xml', trailing_slash=false) | safe }}">
+  {#- Root-relative so the build can be checked for assets pulled from any absolute URL. #}
+  <link rel="stylesheet" href="{{ get_url(path='site.css', cachebust=true) | replace(from=config.base_url, to='') | safe }}">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    {%- set here = current_path | default(value="") %}
+    {#- The home page sets the handle large in its hero, so the small one would repeat it. #}
+    {%- if here != "/" %}
+    <a class="brand" href="{{ get_url(path='@/_index.md') | safe }}">{{ config.title }}</a>
+    {%- endif %}
+    <nav aria-label="Site">
+      <a href="{{ get_url(path='@/writeups/_index.md') | safe }}"{% if here is starting_with(pat="/writeups/") %} aria-current="page"{% endif %}>Writeups</a>
+      <a href="{{ get_url(path='tags', trailing_slash=true) | safe }}"{% if here is starting_with(pat="/tags/") %} aria-current="page"{% endif %}>Tags</a>
+      <a href="{{ get_url(path='@/about.md') | safe }}"{% if here is starting_with(pat="/about/") %} aria-current="page"{% endif %}>About</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    {%- block content %}{% endblock content %}
+  </main>
+
+  <footer class="site-footer">
+    <p>{{ config.author }}</p>
+    <ul>
+      <li><a href="{{ config.extra.github }}">GitHub</a></li>
+      <li><a href="{{ get_url(path='atom.xml', trailing_slash=false) | safe }}">Atom feed</a></li>
+    </ul>
+  </footer>
+</body>
+</html>

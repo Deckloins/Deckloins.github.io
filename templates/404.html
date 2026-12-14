@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Page not found | {{ config.title }}{% endblock title %}
+
+{% block content %}
+<header class="page-header">
+  <h1>Page not found</h1>
+  <p class="lede">Nothing lives at this address. The writeup may have moved when the site was rebuilt.</p>
+</header>
+<div class="prose">
+  <ul>
+    <li><a href="{{ get_url(path='@/writeups/_index.md') | safe }}">Browse all writeups</a></li>
+    <li><a href="{{ get_url(path='@/_index.md') | safe }}">Go to the home page</a></li>
+  </ul>
+</div>
+{% endblock content %}

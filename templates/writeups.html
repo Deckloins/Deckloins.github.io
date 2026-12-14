@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block content %}
+<header class="page-header">
+  <h1>{{ section.title }}</h1>
+  {%- if section.description %}
+  <p class="lede">{{ section.description }}</p>
+  {%- endif %}
+</header>
+{%- if section.pages | length > 0 %}
+{{<writeup_list pages={section.pages} level={2} />}}
+{%- else %}
+<p>No writeups are published yet.</p>
+{%- endif %}
+{% endblock content %}

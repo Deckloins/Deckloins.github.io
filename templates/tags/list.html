@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+<header class="page-header">
+  <h1>Tags</h1>
+  <p class="lede">Writeups grouped by the kind of challenge.</p>
+</header>
+{%- if terms | length > 0 %}
+<ul class="tag-index">
+  {%- for term in terms | sort(attribute="name") %}
+  <li>
+    <a href="{{ term.permalink | safe }}">{{ term.name }}</a>
+    <span class="count">{{ term.page_count }} {% if term.page_count == 1 %}writeup{% else %}writeups{% endif %}</span>
+  </li>
+  {%- endfor %}
+</ul>
+{%- else %}
+<p>No writeups are tagged yet.</p>
+{%- endif %}
+{% endblock content %}

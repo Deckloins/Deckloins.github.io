@@ -1,0 +1,29 @@
+base_url = "https://deckloins.github.io"
+title = "Deckloins"
+description = "CTF and Hack The Box writeups by Deckloins."
+default_language = "en"
+author = "Deckloins"
+
+compile_sass = true
+generate_feeds = true
+feed_filenames = ["atom.xml"]
+build_search_index = false
+
+# Writeups quote payloads such as `{{7*7}}` that Tera would otherwise evaluate.
+skip_content_templating = ["writeups/**"]
+
+taxonomies = [
+  { name = "tags" },
+]
+
+[markdown]
+smart_punctuation = false
+external_links_no_referrer = true
+
+[markdown.highlighting]
+light_theme = "github-light-default"
+dark_theme = "github-dark-default"
+
+[extra]
+tagline = "Writeups on binary exploitation, reverse engineering and cloud security."
+github = "https://github.com/Deckloins"

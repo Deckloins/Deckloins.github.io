@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block content %}
+{%- set writeups = get_section(path="writeups/_index.md") %}
+<section class="hero" aria-labelledby="hero-title">
+  <h1 id="hero-title" class="handle">{{ config.title }}</h1>
+  <p class="tagline">{{ config.extra.tagline }}</p>
+  <ul class="profile-links">
+    <li><a href="{{ config.extra.github }}">GitHub</a></li>
+  </ul>
+</section>
+
+<section class="latest" aria-labelledby="latest-title">
+  <h2 id="latest-title">Latest writeups</h2>
+  {{<writeup_list pages={writeups.pages[:5]} />}}
+  {%- if writeups.pages | length > 5 %}
+  <p class="more"><a href="{{ writeups.permalink | safe }}">All {{ writeups.pages | length }} writeups</a></p>
+  {%- else %}
+  <p class="more"><a href="{{ writeups.permalink | safe }}">Browse writeups</a></p>
+  {%- endif %}
+</section>
+{% endblock content %}

@@ -1,9 +1,14 @@
----
-layout: default
-title: "TwoMillion"
----
-
-# HackTheBox: TwoMillion Writeup
++++
+title = "TwoMillion"
+date = 2026-05-08
+description = "An invite-code puzzle, an API that lets any user make themselves admin, command injection in VPN generation, and CVE-2023-0386 for root."
+aliases = ["writeups/Twomillion.html", "writeups/TwoMillion.html"]
+[taxonomies]
+tags = ["box", "web"]
+[extra]
+event = "Hack The Box"
+toc = true
++++
 
 ## 1. Reconnaissance
 

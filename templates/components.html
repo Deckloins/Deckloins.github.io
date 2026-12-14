@@ -1,0 +1,27 @@
+{% component tag_links(tags) %}
+<ul class="tags" aria-label="Tags">
+  {%- for tag in tags %}
+  <li><a href="{{ get_taxonomy_url(kind='tags', term=tag) | safe }}">{{ tag }}</a></li>
+  {%- endfor %}
+</ul>
+{% endcomponent tag_links %}
+
+{% component writeup_list(pages, level: integer = 3) %}
+<ol class="writeups">
+  {%- for page in pages %}
+  <li class="entry">
+    <time class="entry-date" datetime="{{ page.date | date(format='%Y-%m-%d') }}">{{ page.date | date(format="%Y-%m-%d") }}</time>
+    <div class="entry-body">
+      <h{{ level }} class="entry-title"><a href="{{ page.permalink | safe }}">{{ page.title }}</a></h{{ level }}>
+      {%- if page.description %}
+      <p class="entry-description">{{ page.description }}</p>
+      {%- endif %}
+      <div class="entry-meta">
+        {%- if page.extra.event %}<span class="event">{{ page.extra.event }}</span>{% endif %}
+        {%- if page.taxonomies.tags %}{{<tag_links tags={page.taxonomies.tags} />}}{% endif %}
+      </div>
+    </div>
+  </li>
+  {%- endfor %}
+</ol>
+{% endcomponent writeup_list %}

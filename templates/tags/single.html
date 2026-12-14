@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+
+{% block content %}
+<header class="page-header">
+  <h1>Tagged {{ term.name }}</h1>
+  <p class="lede">{{ term.page_count }} {% if term.page_count == 1 %}writeup{% else %}writeups{% endif %}, newest first. <a href="{{ get_url(path='tags', trailing_slash=true) | safe }}">All tags</a></p>
+</header>
+{{<writeup_list pages={term.pages} level={2} />}}
+{% endblock content %}
